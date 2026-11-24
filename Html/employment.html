@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Site header and navigation: identical to the other pages so the site feels consistent -->
   <header>
     <a href="index.html"><strong>Discover Koka</strong></a>
     <nav aria-label="Main navigation">
@@ -15,26 +16,165 @@
         <li><a href="installation.html">Translators &amp; Installation</a></li>
         <li><a href="resources.html">Documentation &amp; Papers</a></li>
         <li><a href="comparison.html">Language Comparison</a></li>
+        <!-- aria-current marks the page the visitor is on (screen readers announce it; CSS bolds it) -->
         <li><a href="employment.html" aria-current="page">Employment</a></li>
         <li><a href="examples.html">Program Examples</a></li>
       </ul>
     </nav>
   </header>
+
   <main>
     <h1>Employment Prospects</h1>
+
+    <!-- Intro: states the key finding up front -->
+    <p>
+      Direct employment that requires Koka is currently limited. In our research,
+      no job posting we reviewed listed Koka as a requirement. Koka is a research
+      language: its own documentation describes version 3 as
+      <a href="https://koka-lang.github.io/koka/doc/book.html">not ready for production use</a>.
+      Learning it can still build skills that transfer to roles in programming
+      languages, compilers, and functional programming.
+    </p>
+
+    <!-- SECTION 1: what we found about postings that name Koka (answer: none) -->
     <section>
       <h2>Direct Koka roles</h2>
-      <p>Summarize dated job-posting research here. Distinguish direct Koka requirements from roles that mention related technologies.</p>
+      <p>
+        The table below lists employers we considered, example role titles we saw
+        in postings, and whether Koka was mentioned. These are examples of
+        related roles, not Koka-specific openings.
+      </p>
+
+      <!-- table-wrap lets the table scroll sideways on small screens (needs the CSS rule) -->
+      <div class="table-wrap">
+        <table>
+          <caption>Employers considered and whether postings mention Koka</caption>
+          <thead>
+            <tr>
+              <th scope="col">Employer</th>
+              <th scope="col">Example titles seen</th>
+              <th scope="col">Koka required?</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Microsoft Research</th>
+              <td>Senior Researcher (Research in Software Engineering); Principal Research Software Engineer</td>
+              <td>No. Koka is a Microsoft Research project, but the postings we saw do not name it.</td>
+              <td>
+                <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-redmond/opportunities/">MSR Redmond opportunities</a>,
+                <a href="https://www.microsoft.com/en-us/research/project/koka/">Koka project page</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Jane Street</th>
+              <td>Compiler Engineer (OxCaml); Programming Language Engineer</td>
+              <td>No. The work centers on OCaml.</td>
+              <td>
+                <a href="https://www.janestreet.com/join-jane-street/position/8596349002/">Compiler Engineer</a>,
+                <a href="https://www.janestreet.com/join-jane-street/position/4275921002/">Programming Language Engineer</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Intel</th>
+              <td>Compiler Engineer; Junior Compiler Engineer; Intel Labs research roles</td>
+              <td>No. Postings focus on C/C++, LLVM, and SYCL.</td>
+              <td>
+                <a href="https://jobs.intel.com/en/job/-/junior-compiler-engineer/41147/74785462432">Junior Compiler Engineer</a>,
+                <a href="https://www.intel.com/content/www/us/en/research/programming-design.html">Intel Labs</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Igalia</th>
+              <td>Compiler Engineer; JavaScript Engine Developer</td>
+              <td>No. Work focuses on JavaScript, WebAssembly, and LLVM.</td>
+              <td>
+                <a href="https://www.igalia.com/jobs/open">Igalia open positions</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">ML infrastructure companies and research teams</th>
+              <td>ML Compiler Engineer; Infrastructure Engineer (examples; not researched in detail)</td>
+              <td>Not checked. Intel has posted deep learning compiler roles using MLIR and LLVM.</td>
+              <td>
+                <a href="https://jobs.intel.com/en/job/bengaluru/compiler-engineer/41147/78957886256">Intel compiler posting</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
+
+    <!-- SECTION 2: how Koka skills might transfer (team judgment, labeled as such) -->
     <section>
       <h2>Transferable skills</h2>
-      <p>Discuss how experience with functional programming, compilers, type systems, and effect handling may connect to broader roles. Support claims with current, reliable sources.</p>
+      <p>
+        Koka combines functional programming, a type and effect system, and
+        effect handlers. These ideas appear in several areas of programming
+        language and compiler work. The long-term areas we see are:
+      </p>
+
+      <!-- Real list markup (replaces the ">>" notes from our draft) -->
+      <ul>
+        <li>Programming language research</li>
+        <li>Compiler development</li>
+        <li>Functional programming</li>
+        <li>Advanced software engineering</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Team assessment of employment prospects (our judgment, not sourced data)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Employment area</th>
+              <th scope="col">Prospects</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Programming language research</th><td>Moderate, but highly specialized</td></tr>
+            <tr><th scope="row">Compiler development</th><td>Good transferable knowledge</td></tr>
+            <tr><th scope="row">Functional programming</th><td>Limited direct Koka demand</td></tr>
+            <tr><th scope="row">Programming language design</th><td>Interesting research opportunities</td></tr>
+            <tr><th scope="row">Formal methods and type systems</th><td>Specialized opportunities</td></tr>
+            <tr><th scope="row">High-performance systems programming</th><td>Potentially useful</td></tr>
+            <tr><th scope="row">General software development</th><td>Very limited direct demand</td></tr>
+            <tr><th scope="row">Academic research</th><td>Potentially interesting</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Koka is not required for any role we found, but the skills it teaches
+        may help applicants for roles like those listed above.
+      </p>
     </section>
+
+    <!-- SECTION 3: method and sources, so readers can check our work -->
     <section>
       <h2>Research method and sources</h2>
-      <p>Record the date, search terms, and sources used. Do not treat search-result snippets as evidence of an active posting.</p>
+      <p>
+        We searched the web for Koka job postings and for programming language
+        and compiler roles at the employers above. Searches for Koka alone returned 
+        unrelated results (companies and people named Koka), so we filtered for 
+        programming language and compiler roles. Job postings change often, 
+        and search snippets alone do not prove a posting is active, so please 
+        confirm any role on the employer's own careers page.
+      </p>
+      <ul>
+        <li><a href="https://www.microsoft.com/en-us/research/project/koka/">Microsoft Research: Koka project</a></li>
+        <li><a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-redmond/opportunities/">Microsoft Research Redmond: career opportunities</a></li>
+        <li><a href="https://www.janestreet.com/join-jane-street/position/8596349002/">Jane Street: Compiler Engineer</a></li>
+        <li><a href="https://www.janestreet.com/join-jane-street/position/4275921002/">Jane Street: Programming Language Engineer</a></li>
+        <li><a href="https://jobs.intel.com/en/job/-/junior-compiler-engineer/41147/74785462432">Intel: Junior Compiler Engineer</a></li>
+        <li><a href="https://www.intel.com/content/www/us/en/research/programming-design.html">Intel Labs: Programming and Design research</a></li>
+        <li><a href="https://www.igalia.com/jobs/open">Igalia: open positions</a></li>
+        <li><a href="https://koka-lang.github.io/koka/doc/book.html">The Koka Programming Language (book)</a></li>
+      </ul>
     </section>
   </main>
+
   <footer><p>CS 354 Koka Language Project</p></footer>
 </body>
 </html>

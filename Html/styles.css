@@ -63,6 +63,11 @@ table {
   border-collapse: collapse;
 }
 
+/* Lets wide tables scroll sideways on small screens instead of breaking the layout */
+.table-wrap {
+  overflow-x: auto;
+}
+
 th,
 td {
   padding: 0.65rem;
