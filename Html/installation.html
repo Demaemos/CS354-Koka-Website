@@ -1,24 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Koka | Translators and Installation</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header>
-    <a href="index.html"><strong>Discover Koka</strong></a>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="installation.html" aria-current="page">Translators &amp; Installation</a></li>
-        <li><a href="resources.html">Documentation &amp; Papers</a></li>
-        <li><a href="comparison.html">Language Comparison</a></li>
-        <li><a href="employment.html">Employment</a></li>
-        <li><a href="examples.html">Program Examples</a></li>
-      </ul>
-    </nav>
   </header>
   <main>
     <h1>Translators and Installation</h1>
@@ -28,24 +7,14 @@
       <p><a href="https://github.com/koka-lang/koka/releases">Official releases and platform installers</a></p>
     </section>
     <section>
-      <h2>Install on Windows</h2>
-      <ol>
-        <li>Open Command Prompt and download the installer for the current release from the official release page.</li>
-        <li>Run the installer and follow its prompts. Native compilation also requires a C compiler and Windows build tools; review the installer output for prerequisites.</li>
-        <li>Open a new terminal and verify the installation with <code>koka --version</code>.</li>
-      </ol>
-      <pre><code>curl -sSL -o %TEMP%\install-koka.bat https://github.com/koka-lang/koka/releases/download/v3.2.9/install.bat
-%TEMP%\install-koka.bat</code></pre>
+      <h2>Install with the VS Code editor</h2>
+      <p>The easiest way to start with Koka is to use the excellent <a href="https://code.visualstudio.com/">VS Code editor</a> and install the Koka extension. Go to the extension panel, search for <code>Koka</code> and install the official extension as shown on the right.</p>
+      <p>Installing the extension also prompts to install the latest Koka compiler on your platform (available for Windows x64, MacOS x64 and arm64, and Linux x64).</p>
+      <p>Once installed, the samples directory is opened. You can also open this manually from the command panel (<code>Ctrl/Cmd+Shift+P</code>), and running the <code>Koka: Open samples</code> command (when you start typing the command will surface to the top). Open for example the <code>basic/caesar.kk</code> file: When you click <code>run debug</code> (or <code>optimized</code>) Koka compiles and runs the function, showing the output in the VS Code terminal.</p>
+      <p>Press and hold <code>ctrl+alt</code> (or <code>ctrl+option</code> on MacOS) to show inlay hints – showing inferred types, fully qualified names, and implicit arguments.</p>
     </section>
     <section>
-      <h2>Install on macOS or Linux</h2>
-      <p>Use the official installation script linked from the current Koka release page. Check its documented prerequisites and verify with <code>koka --version</code>.</p>
-    </section>
-    <section>
-      <h2>Compile and run a program</h2>
-      <p>Document a tested command for compiling and running a <code>.kk</code> file, including the compiler version and operating system used.</p>
-    </section>
-  </main>
-  <footer><p>CS 354 Koka Language Project</p></footer>
-</body>
-</html>
+      <h2>Manual Installation</h2>
+      <p>On Windows (x64), open a <code>cmd</code> prompt and use:</p>
+      <pre><code>curl -sSL -o %tmp%\install-koka.bat https://github.com/koka-lang/koka/releases/latest/download/install.bat &amp;&amp; %tmp%\install-koka.bat</code></pre>
+      <p>On Linux (x64) and macOS (x64, arm64 (M1/M2)), you can install Koka using:</p>
