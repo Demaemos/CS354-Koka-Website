@@ -3,6 +3,7 @@
   Create a program that calculates the area and perimeter
   of a rectangle using its width and height.
 */
+
 fun calculate-area(width: int, height: int) : int 
   width * height
 

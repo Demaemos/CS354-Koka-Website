@@ -6,6 +6,7 @@
 */
 
 // example list: [5, -3, 8, -2, 10, 0, -7]
+
 fun sum-positive(xs : list<int>) : int
   match xs
     Nil -> 0
