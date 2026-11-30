@@ -1,6 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koka | Employment Prospects</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Site header and navigation: identical to the other pages so the site feels consistent -->
+  <header>
+    <a href="index.html"><strong>Discover Koka</strong></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="installation.html">Translators &amp; Installation</a></li>
+        <li><a href="resources.html">Documentation &amp; Papers</a></li>
+        <li><a href="comparison.html">Language Comparison</a></li>
+        <!-- aria-current marks the page the visitor is on (screen readers announce it; CSS bolds it) -->
+        <li><a href="employment.html" aria-current="page">Employment</a></li>
+        <li><a href="examples.html">Program Examples</a></li>
+      </ul>
+    </nav>
   </header>
+
   <main>
     <h1>Translators and Installation</h1>
+
     <section>
       <h2>Compiler</h2>
       <p>Describe the official Koka compiler, supported platforms, generated code, and any editor integrations. Verify platform-specific details against the current release notes.</p>
@@ -13,8 +38,14 @@
       <p>Once installed, the samples directory is opened. You can also open this manually from the command panel (<code>Ctrl/Cmd+Shift+P</code>), and running the <code>Koka: Open samples</code> command (when you start typing the command will surface to the top). Open for example the <code>basic/caesar.kk</code> file: When you click <code>run debug</code> (or <code>optimized</code>) Koka compiles and runs the function, showing the output in the VS Code terminal.</p>
       <p>Press and hold <code>ctrl+alt</code> (or <code>ctrl+option</code> on MacOS) to show inlay hints – showing inferred types, fully qualified names, and implicit arguments.</p>
     </section>
+    
     <section>
       <h2>Manual Installation</h2>
       <p>On Windows (x64), open a <code>cmd</code> prompt and use:</p>
       <pre><code>curl -sSL -o %tmp%\install-koka.bat https://github.com/koka-lang/koka/releases/latest/download/install.bat &amp;&amp; %tmp%\install-koka.bat</code></pre>
       <p>On Linux (x64) and macOS (x64, arm64 (M1/M2)), you can install Koka using:</p>
+    </section>
+  </main>
+  <footer><p>CS 354 Koka Language Project</p></footer>
+</body>
+</html>
