@@ -1,44 +1,63 @@
 /*
-  Simple example 2:
-  Create a program that processes a list of integers and 
-  returns the sum of all positive integers, the number of 
-  positive numbers, and the number of negative numbers.
+  Koka Showcase 2: Algebraic Effects & Handlers
+  Separates list traversal ("emitting" positive/negative numbers) from
+  how statistics are accumulated via a custom algebraic effect and handler.
 */
 
-// example list: [5, -3, 8, -2, 10, 0, -7]
+// Define an algebraic effect for observing signed numbers
+effect ctl observe(x : int) : ()
 
-fun sum-positive(xs : list<int>) : int
+// Traverse a list once, emitting each non-zero element to the `observe` effect
+fun scan-numbers(xs : list<int>) : observe ()
   match xs
-    Nil -> 0
+    Nil -> ()
     Cons(x, rest) ->
-      if x > 0
-        then x + sum-positive(rest)
-        else sum-positive(rest)
+      if x != 0 then observe(x)
+      scan-numbers(rest)
 
-fun count-positive(xs : list<int>) : int
-  match xs
-    Nil -> 0
-    Cons(x, rest) ->
-      if x > 0
-        then 1 + count-positive(rest)
-        else count-positive(rest)
+// Struct to hold the three summary metrics
+struct stats
+  pos-sum : int
+  pos-count : int
+  neg-count : int
 
-fun count-negative(xs : list<int>) : int
-  match xs
-    Nil -> 0
-    Cons(x, rest) ->
-      if x < 0
-        then 1 + count-negative(rest)
-        else count-negative(rest)
+// Handle `observe` with mutable local state scoped to the handler
+fun collect-stats(action : () -> <observe,local<h>> a) : local<h> a
+  var pos-sum := 0
+  var pos-count := 0
+  var neg-count := 0
 
-fun main() 
-  val numbers = Cons(5, Cons(-3, Cons(8, Cons(-2, Cons(10, Cons(0, Cons(-7, Nil)))))))
+  with handler
+    ctl observe(x)
+      if x > 0 then
+        pos-sum := pos-sum + x
+        pos-count := pos-count + 1
+      elif x < 0 then
+        neg-count := neg-count + 1
+      resume(())
 
-  println("Sum of positive numbers: ")
-  println(sum-positive(numbers))
+  action()
 
-  println("Number of positive number : ")
-  println(count-positive(numbers))
+fun summarize(xs : list<int>) : ()
+  var pos-sum := 0
+  var pos-count := 0
+  var neg-count := 0
 
-  println("Number of negative numbers: ")
-  println(count-negative(numbers))
+  with handler
+    ctl observe(x)
+      if x > 0 then
+        pos-sum := pos-sum + x
+        pos-count := pos-count + 1
+      elif x < 0 then
+        neg-count := neg-count + 1
+      resume(())
+
+  scan-numbers(xs)
+  println("Sum of positive numbers: " ++ pos-sum.show)
+  println("Number of positive numbers: " ++ pos-count.show)
+  println("Number of negative numbers: " ++ neg-count.show)
+
+pub fun main() : <console,div> ()
+  // List literal syntax in Koka: [5, -3, 8, -2, 10, 0, -7]
+  val numbers = [5, -3, 8, -2, 10, 0, -7]
+  summarize(numbers)
