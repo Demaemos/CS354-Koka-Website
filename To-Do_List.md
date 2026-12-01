@@ -49,11 +49,11 @@ This is a shared team tracker for the Koka website, original programs, complex t
 
 - **Porter Goldman || *Description and History** *\~ 
 
-    - [ ] Write a clear overview of what Koka is and what problem its effect system is designed to address.
-    - [ ] Explain effect types and effect handlers in language suitable for classmates who have not used Koka.
-    - [ ] Summarize Koka's major features, development history, current implementation, and present research-language status.
-    - [ ] Build a short, dated history timeline supported by official sources.
-    - [ ] Add useful citations at the first substantive claim they support.
+    - [x] Write a clear overview of what Koka is and what problem its effect system is designed to address.
+    - [x] Explain effect types and effect handlers in language suitable for classmates who have not used Koka.
+    - [x] Summarize Koka's major features, development history, current implementation, and present research-language status.
+    - [x] Build a short, dated history timeline supported by official sources.
+    - [x] Add useful citations at the first substantive claim they support.
     - [ ] Coordinate with Roberto so Porter's history sources and Roberto's academic-paper list complement rather than duplicate each other.
     - [ ] Ask at least one teammate to fact-check and proofread the completed section.
 
