@@ -1,3 +1,1 @@
-.koka/
-*.kki
-*.exe
+fun updateStockUnderline( stockActual: list<float64>)
