@@ -1,45 +1,155 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Koka | Home</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An introduction to the Koka programming language, its effect system, major features, and development history.">
+    <title>Koka | Description and History</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <a href="index.html"><strong>Discover Koka</strong></a>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="installation.html">Translators &amp; Installation</a></li>
-        <li><a href="resources.html">Documentation &amp; Papers</a></li>
-        <li><a href="comparison.html">Language Comparison</a></li>
-        <li><a href="employment.html">Employment</a></li>
-        <li><a href="examples.html">Program Examples</a></li>
-      </ul>
-    </nav>
-  </header>
-  <main>
-    <h1>Discover Koka</h1>
-    <p>A student introduction to Koka, a functional programming language with a type-and-effect system.</p>
+    <header>
+        <a href="index.html"><strong>Discover Koka</strong></a>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="installation.html">Translators &amp; Installation</a></li>
+                <li><a href="resources.html">Documentation &amp; Papers</a></li>
+                <li><a href="comparison.html">Language Comparison</a></li>
+                <li><a href="employment.html">Employment</a></li>
+                <li><a href="examples.html">Program Examples</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <section aria-labelledby="description">
-      <h2 id="description">Description</h2>
-      <p>Introduce Koka's design, typical use, and effect system here. Explain how effects make computational side effects visible in function types.</p>
-    </section>
+    <main>
+        <div class="page-intro">
+            <p class="eyebrow">CS 354 Language Project</p>
+            <h1>Discover Koka</h1>
+            <p class="lead">Koka is a strongly typed, functional-style programming language that makes computational effects visible, manageable, and reusable.</p>
+        </div>
 
-    <section aria-labelledby="history">
-      <h2 id="history">History</h2>
-      <p>Add a sourced timeline of Koka's development, major releases, and research milestones.</p>
-      <p><a href="https://www.microsoft.com/en-us/research/project/koka/">Microsoft Research: Koka</a></p>
-    </section>
+        <section aria-labelledby="description">
+            <h2 id="description">What is Koka?</h2>
+            <p>Koka is a research language developed by Daan Leijen and other contributors. It combines familiar functional-programming ideas, such as first-class functions and algebraic data types, with a polymorphic type-and-effect system. In addition to describing the kind of value a function returns, Koka can describe the effects that may occur while the function runs. The compiler infers both ordinary types and effect types, so programmers receive this information without having to annotate every function by hand.<sup><a href="#source-microsoft-overview" aria-label="Source 1">[1]</a></sup></p>
 
-    <section aria-labelledby="explore">
-      <h2 id="explore">Explore the site</h2>
-      <p>Start with the <a href="installation.html">compiler and installation guide</a>, browse the <a href="resources.html">documentation and papers</a>, or try a <a href="examples.html">program example</a>.</p>
-    </section>
-  </main>
-  <footer><p>CS 354 Koka Language Project</p></footer>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Effect types</h3>
+                    <p>An ordinary type answers a question such as, “Does this function return an integer or a string?” An effect type also records important behavior, such as whether the function can read or write state, perform input and output, raise an exception, or use another effect.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Why effects matter</h3>
+                    <p>In many languages, side effects are possible but hidden from the function signature. Koka separates pure computations from effectful ones and checks the difference as part of the type system. This makes behavior easier for programmers and the compiler to reason about.<sup><a href="#source-effects-paper" aria-label="Source 2">[2]</a></sup></p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Effect handlers</h3>
+                    <p>A handler defines what an effect means in a particular part of a program. Instead of building every control feature into the language, Koka can express features such as exceptions, generators, asynchronous operations, and other control abstractions as typed, composable libraries.<sup><a href="#source-handlers-paper" aria-label="Source 3">[3]</a></sup></p>
+                </article>
+            </div>
+
+            <h3>From an effect to a result</h3>
+            <ol class="process-list">
+                <li><strong>Declare or use an operation.</strong> A function performs an operation associated with an effect.</li>
+                <li><strong>Track the effect.</strong> The function's inferred type shows that the effect may occur.</li>
+                <li><strong>Install a handler.</strong> Surrounding code decides how to interpret the operation and may return a value, change control flow, or resume the suspended computation.</li>
+                <li><strong>Continue with a checked type.</strong> After the effect is handled, the remaining effect type records only behavior that can still escape.</li>
+            </ol>
+
+            <h3>Major language and implementation features</h3>
+            <ul class="feature-list">
+                <li><strong>Strong static typing and inference:</strong> Koka checks programs before execution while inferring most value and effect types.</li>
+                <li><strong>Row-polymorphic effects:</strong> Functions can be reusable across different combinations of effects instead of being tied to one fixed list.<sup><a href="#source-effects-paper" aria-label="Source 2">[2]</a></sup></li>
+                <li><strong>Algebraic data types and pattern matching:</strong> Programs can model data with structured alternatives and process those alternatives explicitly.</li>
+                <li><strong>Direct compilation:</strong> The current compiler uses evidence translation for effect handlers and compiles through C. Its Perceus reference-counting system can reclaim values promptly and reuse memory when analysis shows that doing so is safe.<sup><a href="#source-evidence-paper" aria-label="Source 4">[4]</a></sup><sup><a href="#source-perceus-paper" aria-label="Source 5">[5]</a></sup></li>
+                <li><strong>Research focus:</strong> Koka v3 is under active development. Its official book describes the language and compiler as stable enough to implement the specification, but not ready for production use because areas such as asynchronous libraries and package management are still developing.<sup><a href="#source-koka-book" aria-label="Source 6">[6]</a></sup></li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="history">
+            <h2 id="history">History</h2>
+            <p>Koka has developed alongside programming-language research on effect typing, effect handlers, compilation, and memory management. The timeline below highlights milestones that changed either the language itself or the techniques used to implement it.</p>
+
+            <ol class="timeline">
+                <li>
+                    <div class="timeline-date">April 2012</div>
+                    <div class="timeline-content">
+                        <h3>The Koka project begins</h3>
+                        <p>Microsoft Research records April 13, 2012, as the project's establishment date. Daan Leijen leads the project and remains its principal developer.<sup><a href="#source-microsoft-overview" aria-label="Source 1">[1]</a></sup></p>
+                    </div>
+                </li>
+
+                <li>
+                    <div class="timeline-date">August 2013</div>
+                    <div class="timeline-content">
+                        <h3>Row-polymorphic effect typing is documented</h3>
+                        <p>The technical report <cite>Koka: Programming with Row-polymorphic Effect Types</cite> presents Koka's type-and-effect system, automatic inference, and its approach to separating pure from effectful functions.<sup><a href="#source-effects-paper" aria-label="Source 2">[2]</a></sup></p>
+                    </div>
+                </li>
+
+                <li>
+                    <div class="timeline-date">August 2016</div>
+                    <div class="timeline-content">
+                        <h3>Practical algebraic effect handlers</h3>
+                        <p><cite>Algebraic Effects for Functional Programming</cite> describes Koka's effect handlers and their row-typed integration. Handlers give programs a general way to define the meaning of effectful operations.<sup><a href="#source-handlers-paper" aria-label="Source 3">[3]</a></sup></p>
+                    </div>
+                </li>
+
+                <li>
+                    <div class="timeline-date">2021</div>
+                    <div class="timeline-content">
+                        <h3>New compilation and memory-management techniques</h3>
+                        <p>Research on generalized evidence passing explains the compilation of effect handlers through a C backend, while the PLDI paper on Perceus presents garbage-free reference counting with reuse. Both techniques became central parts of the modern Koka implementation.<sup><a href="#source-evidence-paper" aria-label="Source 4">[4]</a></sup><sup><a href="#source-perceus-paper" aria-label="Source 5">[5]</a></sup></p>
+                    </div>
+                </li>
+
+                <li>
+                    <div class="timeline-date">January 2024</div>
+                    <div class="timeline-content">
+                        <h3>Koka v3.0.0 is released</h3>
+                        <p>The official release history marks the beginning of the Koka v3 release series on January 13, 2024.<sup><a href="#source-releases" aria-label="Source 7">[7]</a></sup></p>
+                    </div>
+                </li>
+
+                <li>
+                    <div class="timeline-date">September 2026</div>
+                    <div class="timeline-content">
+                        <h3>Koka v3.2.9 becomes the latest release</h3>
+                        <p>Version 3.2.9 was released on September 18, 2026. The release provides prebuilt installation paths for Linux, macOS, and Windows, and the project continues to be developed as an open-source research language.<sup><a href="#source-releases" aria-label="Source 7">[7]</a></sup></p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section aria-labelledby="current-status">
+            <h2 id="current-status">Koka today</h2>
+            <p>Koka is best understood as an active research language and a practical test bed for ideas in typed functional programming. It has a working compiler, language specification, standard-library documentation, editor support, and public releases. However, the project's own documentation cautions that Koka v3 is not yet intended for production use.<sup><a href="#source-koka-book" aria-label="Source 6">[6]</a></sup></p>
+            <p>This combination makes Koka especially useful for learning how a language can track side effects without giving up type inference, and how effect handlers can turn control-flow mechanisms into reusable program components.</p>
+        </section>
+
+        <section aria-labelledby="sources">
+            <h2 id="sources">Sources</h2>
+            <ol class="sources-list">
+                <li id="source-microsoft-overview"><a href="https://www.microsoft.com/en-us/research/project/koka/overview/">Microsoft Research, “Koka: Overview.”</a> Project overview and establishment date. Accessed December 1, 2026.</li>
+                <li id="source-effects-paper">Daan Leijen, <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/koka-effects-2013.pdf"><cite>Koka: Programming with Row-polymorphic Effect Types</cite></a>, Microsoft Research Technical Report MSR-TR-2013-79, August 2013.</li>
+                <li id="source-handlers-paper">Daan Leijen, <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/08/algeff-tr-2016-v2.pdf"><cite>Algebraic Effects for Functional Programming</cite></a>, Microsoft Research Technical Report MSR-TR-2016-29, August 2016.</li>
+                <li id="source-evidence-paper">Daan Leijen, <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2021/03/multip-tr-v2.pdf"><cite>Generalized Evidence Passing for Effect Handlers</cite></a>, Microsoft Research Technical Report MSR-TR-2021-5, April 2021.</li>
+                <li id="source-perceus-paper">Daan Leijen and Sebastian Lorenzen, <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2021/06/perceus-pldi21.pdf"><cite>Perceus: Garbage Free Reference Counting with Reuse</cite></a>, PLDI 2021.</li>
+                <li id="source-koka-book">Daan Leijen, <a href="https://koka-lang.github.io/koka/doc/book.html"><cite>The Koka Programming Language</cite></a>, official language book and specification. Updated September 17, 2026; accessed December 1, 2026.</li>
+                <li id="source-releases"><a href="https://github.com/koka-lang/koka/releases">Koka language repository, “Releases.”</a> Official version history. Accessed December 1, 2026.</li>
+            </ol>
+        </section>
+
+        <section class="explore" aria-labelledby="explore">
+            <h2 id="explore">Continue exploring</h2>
+            <p>Next, follow the <a href="installation.html">compiler and installation guide</a>, browse the <a href="resources.html">documentation and academic papers</a>, compare Koka with <a href="comparison.html">other programming languages</a>, or try a <a href="examples.html">program example</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>CS 354 Koka Language Project</p>
+    </footer>
 </body>
 </html>
