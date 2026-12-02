@@ -1,14 +1,14 @@
 
 import std/num/float64
 // a is a list of ints it prints
-fun basic-with(ai : list<int>) {
-  with x <- foreach(ai)
+fun basic-with(aint : list<int>) {
+  with x <- foreach(aint)
   println(x)
 }
 
 // the same function but it returns a list of ints incremented by one
-fun inc-all(a : list<int>) : list<int> {
-  a.map(fn(x) { x + 1 })
+fun inc-all(aint : list<int>) : list<int> {
+  aint.map(fn(x) { x + 1 })
 }
 
 // Converts to a float then subtacts 0.5
