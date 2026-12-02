@@ -3,7 +3,7 @@ import std/num/float64
 // a is a list of ints it prints
 fun basic-with(aint : list<int>) {
   with x <- foreach(aint)
-  println(x)
+  print(x)
 }
 
 // the same function but it returns a list of ints incremented by one
@@ -21,7 +21,7 @@ fun subtract-float(b : list<int>) : list<float64> {
 // ... And a new print function 
 fun with-print-float64(c : list<float64>) {
   with x <- foreach(c)
-  println(x)
+  print(x)
 }
 
 fun main() {
