@@ -1,13 +1,13 @@
-fun divide(x : int, y : int) : exn int
-  if y == 0 then throw("cannot divide by zero")
-  else x / y
+fun square(x : int) : total int
+  x * x
 
-fun safe-divide(x : int, y : int) : console int
-  with try fn(err)
-    println("error: " ++ err.message)
-    0
-  divide(x, y)
+fun shout(msg : string) : console ()
+  println(msg ++ "!")
+
+fun half(x : int) : exn int
+  if x % 2 == 1 then throw("odd number") else x / 2
 
 fun main()
-  println(safe-divide(10, 2).show)
-  println(safe-divide(10, 0).show)
+  println(square(4).show)
+  shout("hello")
+  println(half(10).show)
