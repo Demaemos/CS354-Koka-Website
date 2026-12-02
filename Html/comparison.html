@@ -24,127 +24,138 @@
     <h1>Language Comparison</h1>
 
     <h2 id="general">Koka, Haskell, Rust, and Python</h2>
-    <div style="overflow-x:auto">
-    <table>
-      <thead>
-        <tr><th scope="col">Characteristic</th><th scope="col">Koka</th><th scope="col">Haskell</th><th scope="col">Rust</th><th scope="col">Python</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Typing and inference</th>
-          <td>Strong static types with a polymorphic type and effect system <a href="#ref1">[1]</a>. Infers types and effects in a Hindley-Milner style <a href="#ref2">[2]</a>.</td>
-          <td>Static types with inference, parametric polymorphism, and type classes <a href="#ref4">[4]</a>.</td>
-          <td>Static types. The compiler infers many local types, with annotations needed where a type is ambiguous <a href="#ref6">[6]</a>.</td>
-          <td>Dynamically typed. Optional type hints are not enforced at runtime but can be checked by external tools <a href="#ref10">[10]</a>.</td>
-        </tr>
-        <tr>
-          <th scope="row">Effects and error handling</th>
-          <td>Function types track side effects. Algebraic effect handlers let libraries define exceptions, async/await, and other control flow <a href="#ref1">[1]</a>.</td>
-          <td>Purely functional; I/O and other effects are commonly expressed with monads. Errors can be values or I/O exceptions <a href="#ref4">[4]</a>.</td>
-          <td>Recoverable errors use <code>Result&lt;T, E&gt;</code>; unrecoverable errors use <code>panic!</code> <a href="#ref8">[8]</a>.</td>
-          <td>Exceptions with <code>raise</code> and <code>try</code>/<code>except</code> <a href="#ref11">[11]</a>.</td>
-        </tr>
-        <tr>
-          <th scope="row">Memory management</th>
-          <td>Perceus, a compiler-driven reference counting method that can reuse memory; no tracing garbage collector <a href="#ref3">[3]</a>.</td>
-          <td>In GHC, the main compiler, a parallel generational garbage collector <a href="#ref5">[5]</a>.</td>
-          <td>Ownership and borrowing rules checked at compile time; no garbage collector <a href="#ref7">[7]</a>.</td>
-          <td>The standard implementation, CPython, uses reference counting plus delayed detection of cyclic garbage <a href="#ref12">[12]</a>.</td>
-        </tr>
-        <tr>
-          <th scope="row">Runtime and ecosystem</th>
-          <td>Compiles to C <a href="#ref3">[3]</a>, with JavaScript and WebAssembly targets <a href="#ref22">[22]</a>. A research language that is not ready for production use <a href="#ref1">[1]</a>.</td>
-          <td>GHC links a runtime system into programs <a href="#ref5">[5]</a>. Libraries are shared through Hackage <a href="#ref24">[24]</a>.</td>
-          <td>Compiled ahead of time <a href="#ref25">[25]</a>. Cargo builds projects and Crates.io distributes packages <a href="#ref9">[9]</a>.</td>
-          <td>Runs on an interpreter such as CPython <a href="#ref12">[12]</a>. pip installs packages from the Python Package Index (PyPI) <a href="#ref13">[13]</a>.</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Characteristic</th>
+            <th scope="col">Koka</th>
+            <th scope="col">Haskell</th>
+            <th scope="col">Rust</th>
+            <th scope="col">Python</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Release date</th>
+            <td>2012 (first public release)</td>
+            <td>1990 (Haskell 1.0)</td>
+            <td>2015 (Rust 1.0)</td>
+            <td>1991 (Python 0.9.0)</td>
+          </tr>
+          <tr>
+            <th scope="row">Typing and inference</th>
+            <td>Strong static types with a polymorphic type and effect system. Infers types and effects in a Hindley-Milner style.</td>
+            <td>Static types with inference, parametric polymorphism, and type classes.</td>
+            <td>Static types. The compiler infers many local types, with annotations needed where a type is ambiguous.</td>
+            <td>Dynamically typed. Optional type hints are not enforced at runtime but can be checked by external tools.</td>
+          </tr>
+          <tr>
+            <th scope="row">Effects and error handling</th>
+            <td>Function types track side effects. Algebraic effect handlers let libraries define exceptions, async/await, and other control flow.</td>
+            <td>Purely functional; I/O and other effects are commonly expressed with monads. Errors can be values or I/O exceptions.</td>
+            <td>Recoverable errors use <code>Result&lt;T, E&gt;</code>; unrecoverable errors use <code>panic!</code>.</td>
+            <td>Exceptions with <code>raise</code> and <code>try</code>/<code>except</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Memory management</th>
+            <td>Perceus, a compiler-driven reference counting method that can reuse memory; no tracing garbage collector.</td>
+            <td>In GHC, the main compiler, a parallel generational garbage collector.</td>
+            <td>Ownership and borrowing rules checked at compile time; no garbage collector.</td>
+            <td>The standard implementation, CPython, uses reference counting plus delayed detection of cyclic garbage.</td>
+          </tr>
+          <tr>
+            <th scope="row">Runtime and compilation</th>
+            <td>Compiles to C, with JavaScript and WebAssembly targets. A research language that is not ready for production use.</td>
+            <td>GHC links a runtime system into programs.</td>
+            <td>Compiled ahead of time using LLVM.</td>
+            <td>Runs on an interpreter such as CPython.</td>
+          </tr>
+          <tr>
+            <th scope="row">Libraries and ecosystem</th>
+            <td>Small built-in standard library (<code>std/core</code>, <code>std/os</code>, etc.) distributed directly with the compiler.</td>
+            <td>Mature ecosystem; libraries are shared through <strong>Hackage</strong> and managed with Cabal or Stack.</td>
+            <td>Extensive ecosystem; <strong>Cargo</strong> builds projects and <strong>Crates.io</strong> distributes packages (e.g., <code>serde</code>, <code>tokio</code>).</td>
+            <td>Massive ecosystem; <strong>pip</strong> installs packages from <strong>PyPI</strong> (e.g., <code>NumPy</code>, <code>Pandas</code>, <code>Requests</code>).</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
     <p><strong>Tradeoffs:</strong> Koka makes effects visible and programmable, but its ecosystem is young. Haskell offers a mature pure functional style. Rust gives close control over resources in exchange for learning ownership. Python favors flexibility, with fewer guarantees before a program runs.</p>
 
     <h2 id="verification">The Other Academic Languages</h2>
     <p>Koka centers on algebraic effects and handlers. The other languages below focus mainly or heavily on proving properties of programs.</p>
-    <div style="overflow-x:auto">
-    <table>
-      <thead>
-        <tr><th scope="col">Language</th><th scope="col">Main focus</th><th scope="col">Types and verification</th><th scope="col">Execution</th><th scope="col">Compared with Koka</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Koka</th>
-          <td>General-purpose functional research language with algebraic effects and handlers <a href="#ref1">[1]</a>.</td>
-          <td>Type and effect system with inference <a href="#ref2">[2]</a>. It is not designed as a proof assistant.</td>
-          <td>C, JavaScript, and WebAssembly <a href="#ref22">[22]</a>.</td>
-          <td>Baseline for this table.</td>
-        </tr>
-        <tr>
-          <th scope="row">F*</th>
-          <td>Verification-oriented programming language and proof assistant <a href="#ref14">[14]</a>.</td>
-          <td>Dependent and refinement types, an extensible effect system, and SMT-assisted or manual proofs <a href="#ref15">[15]</a>.</td>
-          <td>Extracts to OCaml or F#; a restricted subset extracts to C <a href="#ref15">[15]</a>.</td>
-          <td>Both have research roots and track effects. Koka emphasizes effect handlers; F* emphasizes proofs and software verification, although it also describes itself as general-purpose.</td>
-        </tr>
-        <tr>
-          <th scope="row">Dafny</th>
-          <td>Verification-aware language with a built-in static verifier <a href="#ref16">[16]</a>.</td>
-          <td>Programmers write specifications, and the verifier checks the code against them <a href="#ref16">[16]</a>.</td>
-          <td>Compiles to several languages, including C#, Java, JavaScript, Go, and Python <a href="#ref16">[16]</a>.</td>
-          <td>Dafny is more proof-focused. Koka's types describe effects but do not check general pre- and postconditions.</td>
-        </tr>
-        <tr>
-          <th scope="row">Agda</th>
-          <td>Dependently typed programming language and proof assistant <a href="#ref17">[17]</a>.</td>
-          <td>Uses the Curry-Howard correspondence: types express propositions and programs serve as proofs. Programs are normally required to terminate <a href="#ref17">[17]</a>.</td>
-          <td>Compiles through Haskell (GHC) or to JavaScript <a href="#ref18">[18]</a>.</td>
-          <td>Agda's dependent types can state much richer properties. Koka allows non-termination and records it as an effect <a href="#ref1">[1]</a>.</td>
-        </tr>
-        <tr>
-          <th scope="row">Lean 4</th>
-          <td>Interactive theorem prover and pure functional programming language <a href="#ref19">[19]</a>.</td>
-          <td>Based on dependent type theory <a href="#ref19">[19]</a>.</td>
-          <td>Compiles to C, with a reference-counted runtime <a href="#ref20">[20]</a> <a href="#ref21">[21]</a>.</td>
-          <td>Both use reference counting and memory reuse <a href="#ref3">[3]</a> <a href="#ref21">[21]</a>. Lean adds dependent types and theorem proving; Koka adds effect types and handlers.</td>
-        </tr>
-        <tr>
-          <th scope="row">Liquid Haskell</th>
-          <td>Verification tool built on an existing language, Haskell <a href="#ref23">[23]</a>.</td>
-          <td>Adds refinement types, checked with an SMT solver such as Z3 <a href="#ref23">[23]</a>.</td>
-          <td>Runs as a GHC compiler plugin <a href="#ref23">[23]</a>.</td>
-          <td>Koka is a standalone language centered on effects. Liquid Haskell adds logical checks to Haskell code.</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Language</th>
+            <th scope="col">Release date</th>
+            <th scope="col">Main focus</th>
+            <th scope="col">Types and verification</th>
+            <th scope="col">Libraries and ecosystem</th>
+            <th scope="col">Execution</th>
+            <th scope="col">Compared with Koka</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Koka</th>
+            <td>2012</td>
+            <td>General-purpose functional research language with algebraic effects and handlers.</td>
+            <td>Type and effect system with inference. It is not designed as a proof assistant.</td>
+            <td>Bundled standard library (<code>std</code>); no centralized package registry yet.</td>
+            <td>C, JavaScript, and WebAssembly.</td>
+            <td>Baseline for this table.</td>
+          </tr>
+          <tr>
+            <th scope="row">F*</th>
+            <td>2011</td>
+            <td>Verification-oriented programming language and proof assistant.</td>
+            <td>Dependent and refinement types, an extensible effect system, and SMT-assisted or manual proofs.</td>
+            <td><code>FStar.Pervasives</code>, <code>Low*</code> (for C extraction), and <code>HACL*</code> (verified cryptography).</td>
+            <td>Extracts to OCaml or F#; a restricted subset extracts to C.</td>
+            <td>Both have research roots and track effects. Koka emphasizes effect handlers; F* emphasizes proofs and software verification, although it also describes itself as general-purpose.</td>
+          </tr>
+          <tr>
+            <th scope="row">Dafny</th>
+            <td>2009</td>
+            <td>Verification-aware language with a built-in static verifier.</td>
+            <td>Programmers write specifications, and the verifier checks the code against them.</td>
+            <td>Dafny Standard Libraries (collections, math, I/O) plus interop with host-language libraries (C#, Java, etc.).</td>
+            <td>Compiles to several languages, including C#, Java, JavaScript, Go, and Python.</td>
+            <td>Dafny is more proof-focused. Koka's types describe effects but do not check general pre- and postconditions.</td>
+          </tr>
+          <tr>
+            <th scope="row">Agda</th>
+            <td>2007 (Agda 2)</td>
+            <td>Dependently typed programming language and proof assistant.</td>
+            <td>Uses the Curry-Howard correspondence: types express propositions and programs serve as proofs. Programs are normally required to terminate.</td>
+            <td><code>agda-stdlib</code> (algebra, data structures, proofs) and <code>cubical</code> (homotopy type theory).</td>
+            <td>Compiles through Haskell (GHC) or to JavaScript.</td>
+            <td>Agda's dependent types can state much richer properties. Koka allows non-termination and records it as an effect.</td>
+          </tr>
+          <tr>
+            <th scope="row">Lean 4</th>
+            <td>2021 (Lean 1 in 2013)</td>
+            <td>Interactive theorem prover and pure functional programming language.</td>
+            <td>Based on dependent type theory.</td>
+            <td>Managed via <strong>Lake</strong> and <strong>Reservoir</strong>; includes <code>Batteries</code> and <code>Mathlib4</code>.</td>
+            <td>Compiles to C, with a reference-counted runtime.</td>
+            <td>Both use reference counting and memory reuse. Lean adds dependent types and theorem proving; Koka adds effect types and handlers.</td>
+          </tr>
+          <tr>
+            <th scope="row">Liquid Haskell</th>
+            <td>2013</td>
+            <td>Verification tool built on an existing language, Haskell.</td>
+            <td>Adds refinement types, checked with an SMT solver such as Z3.</td>
+            <td>Distributed via Hackage; compatible with existing Haskell packages and <code>liquid-prelude</code>.</td>
+            <td>Runs as a GHC compiler plugin.</td>
+            <td>Koka is a standalone language centered on effects. Liquid Haskell adds logical checks to Haskell code.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-
-    <h2 id="references">References</h2>
-    <ol>
-      <li id="ref1">D. Leijen, <a href="https://koka-lang.github.io/koka/doc/book.html">The Koka Programming Language</a>.</li>
-      <li id="ref2">D. Leijen, <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/08/algeff-tr-2016-1.pdf">Type Directed Compilation of Row-Typed Algebraic Effects (technical report)</a>.</li>
-      <li id="ref3">Microsoft Research, <a href="https://www.microsoft.com/en-us/research/project/koka/">Koka project page</a>.</li>
-      <li id="ref4">S. Marlow, ed., <a href="https://haskell.org/onlinereport/haskell2010">Haskell 2010 Language Report</a>.</li>
-      <li id="ref5">S. Marlow and S. Peyton Jones, <a href="https://simon.peytonjones.org/assets/pdfs/glasgow-haskell-compiler.pdf">The Glasgow Haskell Compiler</a>.</li>
-      <li id="ref6">The Rust Programming Language, <a href="https://doc.rust-lang.org/book/ch03-02-data-types.html">Data Types</a>.</li>
-      <li id="ref7">The Rust Programming Language, <a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html">What is Ownership?</a></li>
-      <li id="ref8">The Rust Programming Language, <a href="https://doc.rust-lang.org/book/ch09-00-error-handling.html">Error Handling</a>.</li>
-      <li id="ref9">The Rust Programming Language, <a href="https://doc.rust-lang.org/book/ch14-00-more-about-cargo.html">More about Cargo and Crates.io</a>.</li>
-      <li id="ref10">Python documentation, <a href="https://docs.python.org/3/library/typing.html">typing: Support for type hints</a>.</li>
-      <li id="ref11">Python documentation, <a href="https://docs.python.org/3/tutorial/errors.html">Errors and Exceptions</a>.</li>
-      <li id="ref12">Python documentation, <a href="https://docs.python.org/reference/datamodel.html">Data model</a>.</li>
-      <li id="ref13">pip documentation, <a href="https://pip.pypa.io/en/latest/user_guide/">User Guide</a>.</li>
-      <li id="ref14">N. Swamy et al., <a href="https://www.microsoft.com/en-us/research/publication/dependent-types-multi-monadic-effects-f/">Dependent Types and Multi-Monadic Effects in F*</a>, POPL 2016.</li>
-      <li id="ref15"><a href="https://arxiv.org/pdf/1803.06547">Meta-F*: Proof Automation with SMT, Tactics, and Metaprograms</a>.</li>
-      <li id="ref16">Dafny, <a href="https://github.com/dafny-lang/dafny">official repository and README</a>.</li>
-      <li id="ref17">Agda documentation, <a href="https://agda.readthedocs.io/en/latest/getting-started/what-is-agda.html">What is Agda?</a></li>
-      <li id="ref18">Agda documentation, <a href="https://agda.readthedocs.io/en/stable/tools/compilers.html">Compilers</a>.</li>
-      <li id="ref19"><a href="https://lean-lang.org/doc/reference/latest/">The Lean Language Reference</a>.</li>
-      <li id="ref20">The Lean Language Reference, <a href="https://lean-lang.org/doc/reference/4.36.0/Run-Time-Code/Reference-Counting/">Reference Counting</a>.</li>
-      <li id="ref21">S. Ullrich and L. de Moura, <a href="https://arxiv.org/abs/1908.05647v3">Counting Immutable Beans</a>.</li>
-      <li id="ref22">Koka, <a href="https://github.com/koka-lang/koka/">official repository</a>.</li>
-      <li id="ref23">LiquidHaskell, <a href="https://github.com/ucsd-progsys/liquidhaskell">official repository and README</a>.</li>
-      <li id="ref24"><a href="https://hackage.haskell.org/">Hackage: the Haskell package repository</a>.</li>
-      <li id="ref25">The Rust Programming Language, <a href="https://doc.rust-lang.org/book/ch01-02-hello-world.html">Hello, World!</a></li>
-    </ol>
   </main>
   <footer><p>CS 354 Koka Language Project</p></footer>
 </body>
