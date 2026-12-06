@@ -22,27 +22,127 @@
   </header>
   <main>
     <h1>Documentation and Academic Papers</h1>
+
     <section>
       <h2>Documentation</h2>
+      <p>Where to look, depending on what you need.</p>
       <ul>
-        <li><a href="https://koka-lang.github.io/koka/doc/book.html">The Koka Programming Language book</a> - language guide and reference.</li>
-        <li><a href="https://github.com/koka-lang/koka">Official Koka source repository</a> - source code, examples, and project information.</li>
-        <li><a href="https://github.com/koka-lang/koka/releases">Release history</a> - version-specific downloads and notes.</li>
+        <li>
+          <a href="https://koka-lang.github.io/koka/doc/book.html">The Koka Programming Language</a>
+          (Daan Leijen) - the official book. It is the main tutorial and the language
+          specification. Start with <em>Getting started</em> to install Koka and compile a
+          first program, then read <a href="https://koka-lang.github.io/koka/doc/book.html#why">Why Koka?</a>
+          for the ideas behind the language.
+        </li>
+        <li>
+          <a href="https://koka-lang.github.io/koka/doc/book.html#why-perceus">Why Koka: Perceus</a> and
+          <a href="https://koka-lang.github.io/koka/doc/book.html#why-fbip">Why Koka: FBIP</a> - short sections of
+          the book on how Koka manages memory with reference counting and reuses memory for in-place updates.
+        </li>
+        <li>
+          <a href="https://koka-lang.github.io/koka/doc/toc.html">Standard library documentation</a> - index of
+          every standard module. Useful when writing programs, to look up a function's name, parameters, and effect.
+        </li>
+        <li>
+          <a href="https://koka-lang.github.io/koka/doc/std_core.html">std/core</a> - the module every program
+          imports automatically: integers, strings, lists, <code>maybe</code>, console output, and the
+          <code>exn</code> (exception) effect.
+        </li>
+        <li>
+          <a href="https://koka-community.github.io/koka-docs/koka-docs.kk.html">Koka Language Doc Updates</a>
+          (Koka community) - extra documentation on newer and less-documented features that the book does not
+          cover yet.
+        </li>
+        <li>
+          <a href="https://github.com/koka-lang/koka">Official Koka repository</a> - compiler source code,
+          build instructions, and the project README. The README notes that Koka v3 is a research language that
+          is not yet ready for production use.
+        </li>
+        <li>
+          <a href="https://github.com/koka-lang/koka/releases">Release history</a> - downloads and release notes
+          for each version. We used Koka 3.2.9 for the examples on this site.
+        </li>
+        <li>
+          Koka samples in VS Code - with the Koka extension installed, open the command panel
+          (<code>Cmd/Ctrl+Shift+P</code>) and run <code>Koka: Open samples</code> to browse the official
+          example programs.
+        </li>
+        <li>
+          <a href="https://www.microsoft.com/en-us/research/project/koka/">Microsoft Research: Koka project page</a>
+          - overview of the project, its researchers, and its publications.
+        </li>
       </ul>
-      <p>Add curated tutorials, standard-library references, and a short note explaining when each resource is useful.</p>
     </section>
+
     <section>
       <h2>Academic papers</h2>
-      <p>Curate research relevant to Koka and summarize each paper's contribution in your own words.</p>
-      <ul>
-        <li><a href="https://www.microsoft.com/en-us/research/project/koka/publications/">Microsoft Research Koka publications</a> - starting point for the paper list.</li>
-        <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/koka-effects-2013.pdf">Koka: Programming with Row-polymorphic Effect Types</a> - foundational work on Koka's effect types.</li>
-        <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/08/algeff-tr-2016-v2.pdf">Algebraic Effects for Functional Programming</a> - work on effect handlers and algebraic effects.</li>
-        <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2021/03/multip-tr-v2.pdf">Generalized Evidence Passing for Effect Handlers</a> - compilation techniques for effect handlers.</li>
-        <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2021/06/perceus-pldi21.pdf">Perceus: Garbage Free Reference Counting with Reuse</a> - memory management and reuse analysis.</li>
-        <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/divmodnote.pdf">Division and Modulus for Computer Scientists</a> - Daan Leijen (Koka's creator), University of Utrecht, 2001. Argues for Euclidean division, where the remainder is never negative; Koka's <code>/</code> and <code>%</code> work this way (see <code>simpletwo-advanced.kk</code>).</li>
-      </ul>
-      <p>For each citation, record authors, publication year or report number, venue, and a brief relevance note.</p>
+      <p>
+        Koka is a research language, so most of its design is explained in papers.
+        This list follows the main ideas in the order they were developed:
+        effect types, then effect handlers, then how to compile them efficiently,
+        then memory management.
+      </p>
+      <ol>
+        <li>
+          <strong>Koka: Programming with Row Polymorphic Effect Types.</strong>
+          Daan Leijen. MSFP 2014 (EPTCS vol. 153); technical report MSR-TR-2013-79.
+          <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/koka-effects-2013.pdf">PDF</a>.
+          <br>The foundational paper: it puts a function's side effects in its type (for example
+          <code>total</code>, <code>exn</code>, <code>console</code>) and shows how those effects can be inferred
+          automatically. This is the basis of every effect annotation in our examples.
+        </li>
+        <li>
+          <strong>Type Directed Compilation of Row-Typed Algebraic Effects.</strong>
+          Daan Leijen. POPL 2017; technical report version 2016.
+          <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/08/algeff-tr-2016-v2.pdf">PDF</a>,
+          <a href="https://popl17.sigplan.org/details/POPL-2017-papers/69/Type-Directed-Compilation-of-Row-Typed-Algebraic-Effects">POPL page</a>.
+          <br>Adds algebraic effect handlers to Koka and shows that exceptions, state, iterators and async-await
+          can all be written as handlers in a library. This is what the <code>effect</code> and
+          <code>with handler</code> constructs on this site come from.
+        </li>
+        <li>
+          <strong>Effect Handlers, Evidently.</strong>
+          Ningning Xie, Jonathan Brachth&auml;user, Daniel Hillerstr&ouml;m, Philipp Schuster, Daan Leijen.
+          ICFP 2020; extended version MSR-TR-2020-23.
+          <a href="https://www.microsoft.com/en-us/research/publication/effect-handlers-evidently-extended-version/">Publication page</a>.
+          <br>Passes handlers to operations as "evidence" instead of searching for them at run time, which makes
+          effect operations much faster.
+        </li>
+        <li>
+          <strong>Generalized Evidence Passing for Effect Handlers: Efficient Compilation of Effect Handlers to C.</strong>
+          Ningning Xie, Daan Leijen. ICFP 2021 (Proc. ACM Program. Lang. 5, ICFP, article 71);
+          extended version MSR-TR-2021-5.
+          <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2021/03/multip-tr-v2.pdf">PDF</a>.
+          <br>Extends evidence passing to all effect handlers and describes Koka's C backend: this is how Koka
+          compiles directly to C without a special runtime.
+        </li>
+        <li>
+          <strong>Perceus: Garbage Free Reference Counting with Reuse.</strong>
+          Alex Reinking, Ningning Xie, Leonardo de Moura, Daan Leijen. PLDI 2021; extended version MSR-TR-2020-42.
+          <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2021/06/perceus-pldi21.pdf">PDF</a>.
+          <br>Koka's memory management: precise reference counting instead of a garbage collector, plus reuse
+          analysis so purely functional code can update data in place ("functional but in-place").
+        </li>
+        <li>
+          <strong>FP&sup2;: Fully in-Place Functional Programming.</strong>
+          Anton Lorenzen, Daan Leijen, Wouter Swierstra. ICFP 2023 (Proc. ACM Program. Lang. 7, ICFP);
+          extended version MSR-TR-2023-19.
+          <a href="https://www.microsoft.com/en-us/research/publication/fp2-fully-in-place-functional-programming-2/">Publication page</a>.
+          <br>Builds on Perceus: identifies functional programs that can run with no allocation at all
+          (for example tree and sorting algorithms) and implements the checks in Koka.
+        </li>
+        <li>
+          <strong>Division and Modulus for Computer Scientists.</strong>
+          Daan Leijen (Koka's creator). University of Utrecht, 2001.
+          <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/divmodnote.pdf">PDF</a>.
+          <br>Argues for Euclidean division, where the remainder is never negative; Koka's <code>/</code> and
+          <code>%</code> work this way (see <code>simpletwo-advanced.kk</code>).
+        </li>
+      </ol>
+      <p>
+        More papers are listed on the
+        <a href="https://www.microsoft.com/en-us/research/project/koka/publications/">Microsoft Research Koka publications</a> page.
+      </p>
     </section>
   </main>
   <footer><p>CS 354 Koka Language Project</p></footer>
