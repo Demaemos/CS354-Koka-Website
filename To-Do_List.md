@@ -33,8 +33,8 @@ This is a shared team tracker for the Koka website, original programs, complex t
 - [ ] Create a landing page that clearly identifies Koka and the team's purpose. **Assignment requirement**
 - [ ] Add navigation to every required website section. **Assignment requirement**
 - [ ] Add a Description and History section. Owner: **Porter Goldman**. **Assignment requirement / team plan**
-- [ ] Add links to Koka's specification, documentation, manuals, and tutorials. **Assignment requirement**
-- [ ] Add links to relevant academic papers. Owner: **Roberto Jones**. **Assignment requirement / team plan**
+- [x] Add links to Koka's specification, documentation, manuals, and tutorials. **Assignment requirement**
+- [x] Add links to relevant academic papers. Owner: **Roberto Jones**. **Assignment requirement / team plan**
 - [ ] Add translators/compiler availability and installation instructions. Owner: **Mason Beckman**. **Assignment requirement / team plan**
 - [ ] Add simple original programs with build/run instructions. Owners: **Everyone**. **Assignment requirement / team plan**
 - [ ] Add one or more complex example programs with build/run instructions. Owners: **Everyone collectively**. **Assignment requirement / team plan**
@@ -73,14 +73,14 @@ This is a shared team tracker for the Koka website, original programs, complex t
 
 - **Roberto Jones || *Documentation and Academic Papers** *\~ 
 
-    - [ ] Link the official Koka book/specification.
-    - [ ] Link the standard-library documentation.
-    - [ ] Link the official repository and release history.
-    - [ ] Link useful tutorials or talks from official Koka/Microsoft Research pages.
-    - [ ] Create a curated academic-paper list rather than an unexplained link dump.
-    - [ ] For each paper, include authors, title, year/venue or report number, link, and a one- or two-sentence relevance note.
-    - [ ] Include at minimum the foundational 2013/2014 effect-types paper, the 2016/2017 algebraic-effects paper, the 2021 generalized-evidence-passing paper, and the 2021 Perceus paper. **Recommended coverage; the PDF gives no numeric minimum.**
-    - [ ] Cross-check the official [Microsoft Research Koka publications index](https://www.microsoft.com/en-us/research/project/koka/publications/).
+    - [x] Link the official Koka book/specification.
+    - [x] Link the standard-library documentation.
+    - [x] Link the official repository and release history.
+    - [x] Link useful tutorials or talks from official Koka/Microsoft Research pages.
+    - [x] Create a curated academic-paper list rather than an unexplained link dump.
+    - [x] For each paper, include authors, title, year/venue or report number, link, and a one- or two-sentence relevance note.
+    - [x] Include at minimum the foundational 2013/2014 effect-types paper, the 2016/2017 algebraic-effects paper, the 2021 generalized-evidence-passing paper, and the 2021 Perceus paper. **Recommended coverage; the PDF gives no numeric minimum.**
+    - [x] Cross-check the official [Microsoft Research Koka publications index](https://www.microsoft.com/en-us/research/project/koka/publications/).
 
 
 - **Matthew Grundy || *Language Comparison** *\~ 
